@@ -47,7 +47,7 @@ int main(){
     printf("        +--------------------+\n");
 	
 	printf("Em Game of Thrones, qual  o lema oficial da Casa Stark?\n");
-	printf("1 - \nO Fogo Tudo Consomen\n ");
+	printf("1 - O Fogo Tudo Consomen\n ");
 	printf("2 - O Inverno esta Chegando\n 3 - Ouvir-nos-ao Rugir\n 4 - Familia, Dever, Honra\n ");
 	scanf("%f", &p2);
 	
