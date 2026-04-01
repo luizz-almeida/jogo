@@ -2,7 +2,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <windows.h>
-
+#include <time.h>
 
 
 int main() {
@@ -24,7 +24,7 @@ int main() {
 		
 		else if (opcao == 2)
 		{
-			opcao = 2;
+			jogo_da_cobra_la_ele();
 		}
 		
 		else if (opcao == 3)
@@ -49,6 +49,7 @@ int main() {
 	printf("        +--------------------+\n");
 	printf("        |   PRIMEIRO JOGO    |\n");
     printf("        +--------------------+\n");
+
 	printf("Neste jogo o computador apresenta uma pergunta com quatro alternativas e\n");
 	printf("solicita que o usuario escolha a resposta correta. Apos a selecao, o sistema\n");
 	printf("indicara se a resposta esta correta ou incorreta. Caso seja incorreta, sera\n");
@@ -143,7 +144,7 @@ int main() {
 	printf("        |  QUARTA PERGUNTA   |\n");
     printf("        +--------------------+\n");
 	
-	printf(" Qual e a principal funçao da hemoglobina, proteina encontrada em grande quantidade nos globulos vermelhos (hemacias)?\n");
+	printf(" Qual e a principal funcao da hemoglobina, proteina encontrada em grande quantidade nos globulos vermelhos (hemacias)?\n");
 	printf("1 - Transportar oxigenio \n 2 - Produzir energia \n 3 - Defesa imunologica \n 4 - Coagulacao do sangue\n ");
 	scanf("%d", &resposta);
 	
@@ -186,33 +187,97 @@ int main() {
 	printf("1 - sim\n 2 - proximo jogo\n 3 - nao\n 4 - menu\n");
 	scanf("%d", &opcao_int);
 	
-	if(opcao_int == 1)
-	{
+	switch(opcao_int == 1){
+	
+		case 1:
 	jogo_das_perguntas();	
-	}
-	else if (opcao_int == 2)
-	{
-		// Lógica para ir para o próximo jogo
-	}
-	else if (opcao_int == 3)
-	{
+	break;
+	
+	case 2:
+		jogo_da_cobra_la_ele();
+	break;
+
+	case 3:
+	opcao_int == 3;
 		printf("Obrigado por jogar! Até a próxima!\n");
 		exit(0);
-	}
-	else if (opcao_int == 4)
-	{
+		break;
+	case 4:
+	opcao_int == 4;
 		system("cls");
 		main();
-	}
-	else
-	{
-		printf("Opção inválida. Voltando ao menu.\n");
-		Sleep(1000);
-		system("cls");
-		// Lógica para ir para o próximo jogo
+		break;
+	default:
+		printf("Opcao invalida.\n voce vai ser direcionado para o proximo jogo.\n");
+		jogo_da_cobra_la_ele();
 	}
 	}
-	
+	void jogo_da_cobra_la_ele();
+	void jogo_da_cobra_la_ele(){
 
+		char jogador1[50],jogador2[50];
+		int escolha, botao, cobra;
+		int turno = 1;
+		int vivo = 1;
+
+	printf("        +--------------------+\n");
+	printf("        |   SEEGUNDO JOGO    |\n");
+    printf("        +--------------------+\n");
+
+	printf("A historia do jogo se passa dentro de uma tumba egipcia onde dois\nexploradores ficaram presos. No centro da sala, ha cinco caixas: uma delas\n");
+	printf("contem o botao para abrir a porta, enquanto uma outra esconde uma cobra\nmortal. A cada rodada (final do jogo), o local do botao e da cobra muda de\ncaixa de forma aleatoria, aumentando o desafio e a imprevisibilidade do jogo.\n");
+	getchar();
+    getchar();
+    system("cls");
+    
+	printf("Carregando");
+	 for(int i = 0; i < 3; i++) {
+     printf(".");
+     fflush(stdout);
+     Sleep(500);
+	
+    }
+	getchar();
+    getchar();
+    system("cls");
+
+	
+		printf("primeiro jogador escolha o nome do seu personagen:\n  ");
+		scanf("%s", &jogador1);
+		printf("seu nome e: %s\n", jogador1  );
+		printf("segundo jogador escolha o nome do seu personagen:\n  ");
+		scanf("%s", &jogador2);
+		printf("seu nome e: %s\n", jogador2 );
+
+		srand(time(NULL));
+		botao = (rand() % 5) + 1;
+		cobra = (rand() % 5) + 1;
+		if(cobra == botao){
+		cobra++;
+		if(cobra >5){
+			cobra == 1;
+		}
+		
+		printf("o jogo vai comeca.\n");
+		while(vivo){
+		printf("escolha uma das caixs numeradas abaixo\n");
+		printf("pode comecas%s\n", jogador1, jogador2);
+		printf("1 - [] 2 - [] 3 - [] 4 - [] 5 - []\n");
+		scanf("%d", &escolha);
+	
+		switch(escolha){
+			printf("vc achou o botao PARABENS!%s\n",botao);
+			vivo = 0;
+			break;
+		case 1: 
+		printf("vc achou o botao PARABENS! vc tmb morreu %s\n ", cobra);
+		vivo = 0;
+		break;
+		default:
+		printf("vcs nao acharam o botao ");
+		vivo = 1;
+		}
+	}
+}	
 
 
