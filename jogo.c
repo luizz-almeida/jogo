@@ -65,6 +65,7 @@ int main() {
      Sleep(500);
 	
     }
+	printf("aperte enter para continuar\n");
 	getchar();
     getchar();
     system("cls");
@@ -187,9 +188,9 @@ int main() {
 	printf("1 - sim\n 2 - proximo jogo\n 3 - nao\n 4 - menu\n");
 	scanf("%d", &opcao_int);
 	
-	switch(opcao_int == 1){
+	switch(opcao_int){
 	
-		case 1:
+	case 1:
 	jogo_das_perguntas();	
 	break;
 	
@@ -217,7 +218,6 @@ int main() {
 
 		char jogador1[50],jogador2[50];
 		int escolha, botao, cobra;
-		int turno = 1;
 		int vivo = 1;
 
 	printf("        +--------------------+\n");
@@ -237,45 +237,62 @@ int main() {
      Sleep(500);
 	
     }
+	printf("aperte enter para continuar\n");
 	getchar();
     getchar();
     system("cls");
 
 	
 		printf("primeiro jogador escolha o nome do seu personagen:\n  ");
-		scanf("%s", &jogador1);
+		scanf("%s", jogador1);
 		printf("seu nome e: %s\n", jogador1  );
 		printf("segundo jogador escolha o nome do seu personagen:\n  ");
-		scanf("%s", &jogador2);
-		printf("seu nome e: %s\n", jogador2 );
+		scanf("%s", jogador2);
+		printf("seu nome e %s\n", jogador2 );
 
 		srand(time(NULL));
 		botao = (rand() % 5) + 1;
 		cobra = (rand() % 5) + 1;
-		if(cobra == botao){
-		cobra++;
-		if(cobra >5){
-			cobra == 1;
-		}
 		
+		 while(cobra == botao) {
+        cobra = (rand() % 5) + 1;
+
+   		 }
+
 		printf("o jogo vai comeca.\n");
 		while(vivo){
 		printf("escolha uma das caixs numeradas abaixo\n");
-		printf("pode comecas%s\n", jogador1, jogador2);
+		printf("pode comecas%s\n", jogador1);
 		printf("1 - [] 2 - [] 3 - [] 4 - [] 5 - []\n");
 		scanf("%d", &escolha);
 	
-		switch(escolha){
-			printf("vc achou o botao PARABENS!%s\n",botao);
+		switch(escolha==botao){
+			printf("vc achou o botao PARABENS!%s\n",jogador1);
 			vivo = 0;
 			break;
-		case 1: 
-		printf("vc achou o botao PARABENS! vc tmb morreu %s\n ", cobra);
+		case 1:
+		escolha==cobra; 
+		printf("vc achou uma cobra PARABENS! vc tmb morreu %s\n ", jogador1);
+		printf("jogador 1 ganhou o jogo %s\n", jogador1);
 		vivo = 0;
 		break;
 		default:
-		printf("vcs nao acharam o botao ");
-		vivo = 1;
+		printf("vc nao achou o botao %s\n", jogador1);
+
+		switch(escolha==botao){
+		printf("vc achou o botao PARABENS!%s\n",jogador2);
+		vivo = 0;
+		break;
+		case 1:
+		escolha==cobra; 
+		printf("vc achou uma cobra PARABENS! vc tmb morreu %s\n ", jogador2);
+		printf("jogador 1 ganhou o jogo %s\n", jogador1);
+		vivo = 0;
+		break;
+		default:
+		printf("vc nao achou o botao %s\n", jogador2);
+		
+			}
 		}
 	}
 }	
