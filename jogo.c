@@ -3,20 +3,34 @@
 #include <stdlib.h>
 #include <windows.h>
 #include <time.h>
-
+#include <string.h>
+#include <locale.h>
 
 int main() {
+	
+	setlocale(LC_ALL, "Portuguese"); 
 	int opcao;
 
-	
-		printf("        +--------------------+\n");
-		printf("        |     MENU DO JOGOS  |\n");
-		printf("        +--------------------+\n");
+		printf("        +-----------------------------------+\n");
+		printf("        |          MENU DO JOGOS            |\n");
+		printf("        +-----------------------------------+\n");
+		while(1){
 		printf("1 - Primeiro Jogo\n");
 		printf("2 - Segundo Jogo\n");
-		printf("3 - Sair\n");
-		scanf("%d", &opcao);
-		
+		printf("3 - Terceiro Jogo\n");
+		printf("4 - Sair\n");
+		if(scanf("%d", &opcao) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); // Limpa o buffer do teclado
+			Sleep(1500);
+       		system("cls");
+        	continue;
+		}
+		//else{
+		//	break; // Entrada valida, sai do loop
+		//}
+		}
+		//do{
 		if (opcao == 1)
 		{
 		  jogo_das_perguntas();
@@ -29,10 +43,16 @@ int main() {
 		
 		else if (opcao == 3)
 		{
-			opcao = 3;
+			Gousmas_War();
 			
 		}
 		
+		else if (opcao == 4)
+		{
+			printf("Obrigado por jogar! Ate a proxima!\n");
+			//exit(0);
+			//break;
+		}
 		else
 		{
 			printf("opcao invalida, tente novamente\n");
@@ -40,6 +60,7 @@ int main() {
 			system("cls");
 			
 		}
+	//}while(opcao != 4);
 		return 0;
 	}
 	
@@ -50,9 +71,7 @@ int main() {
 	printf("        |   PRIMEIRO JOGO    |\n");
     printf("        +--------------------+\n");
 
-	printf("Neste jogo o computador apresenta uma pergunta com quatro alternativas e\n");
-	printf("solicita que voce escolha a resposta correta. Apos a selecao, o sistema\n");
-	printf("indicara se a resposta esta correta ou incorreta.\n");
+	printf("Neste jogo de perguntas e respostas, o jogador sera testado em uma variedade de topicos, incluindo cultura pop, ciencia, historia e muito mais. O objetivo do jogo e responder corretamente a maioria das perguntas para vencer. Prepare-se para desafiar seus conhecimentos e se divertir ao mesmo tempo!\n");
 
 	getchar();
     getchar();
@@ -65,7 +84,7 @@ int main() {
      Sleep(500);
 	
     }
-	printf("aperte enter para continuar\n");
+	printf("aperte enter duas vezes para continuar\n");
 	getchar();
     getchar();
     system("cls");
@@ -237,7 +256,7 @@ int main() {
      Sleep(500);
 	
     }
-	printf("\naperte enter para continuar\n");
+	printf("\naperte enter duas vezes para continuar\n");
 	getchar();
     getchar();
     system("cls");
@@ -316,7 +335,7 @@ int main() {
 	break;
 	
 	case 2:
-		//proximo jogo
+		Gousmas_War();
 	break;
 
 	case 3:
@@ -335,6 +354,171 @@ int main() {
 		break;
 	default:
 		printf("Opcao invalida.\n voce vai ser direcionado para o proximo jogo.\n");
-		//proximo jogo
+		Gousmas_War();
 		}	
-}	
+	}	
+void Gousmas_War();
+void Gousmas_War(){
+	printf("        +--------------------+\n");
+	printf("        |   TERCEIRO JOGO    |\n");
+	printf("        +--------------------+\n");
+
+	printf("Neste jogo de estrategia, dois jogadores controlam criaturas chamadas\nGousmas. Cada Gousma tem um valor inteiro chamado furia.\n");
+	getchar();
+	getchar();
+	system("cls");
+	
+	printf("Carregando");
+	 for(int i = 0; i < 3; i++) {
+	 printf(".");
+	 fflush(stdout);
+	 Sleep(500);
+	
+	}
+	printf("\naperte enter para continuar\n");
+	getchar();
+	getchar();
+	system("cls");
+
+	char j1[50], j2[50];
+	printf("jogador 1 coloque um nome no seu personagem:\n");	
+	scanf("%s", j1);
+	printf("jogador 2 coloque um nome no seu personagem:\n");	
+	scanf("%s", j2);
+
+	int gj1 = 1,gj2 = 1,gj3 = 1,gj4 = 1;
+
+	
+
+	char g1[50], g2[50], g3[50], g4[50];
+
+	printf("jogador 1 escolha o nome para suas duas gousmas:\n");
+	scanf("%s", g1);
+	scanf("%s", g2);
+	printf("jogador 2 escolha o nome para suas duas gousmas:\n");
+	scanf("%s", g3);
+	scanf("%s", g4);
+
+	printf("o jogo vai comeca\n");
+	printf("pode comeca %s\n", j1);
+	printf(" voce tem as gousmas %s e %s\n", g1, g2);
+	printf("o jogador %s tem as gousmas %s e %s\n", j2, g3, g4);
+	printf("%s\n", j1);
+	printf("voce vai usar a gousma %s ou a gousma %s?\n", g1, g2);
+
+	int escolha,es;
+
+	printf("1 - %s\n 2 - %s\n", g1, g2);
+	scanf("%d", &escolha);
+
+	if(escolha == 1)
+	{
+		
+		printf("voce escolheu a gousma %s\n", g1);
+		printf ("a gousma %s tem furia %d\n", g1, gj1);
+		printf("vc vai atacar a gousma %s do jogador %s ", g3, j2);
+		printf(" ou vc vai atacar a gousma %s do jogador %s\n", g4, j2);
+		printf("1 - %s\n 2 - %s\n 3 - se vc vor querer dividir a furia\n", g3, g4);
+		scanf("%d", &es);
+
+		if(es == 1){
+			printf("vc atacou a gousma %s do jogador %s\n", g3, j2);
+			gj3 = gj3 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g3, j2, gj3);
+	
+		}
+		else if(es == 2){
+			printf("vc atacou a gousma %s do jogador %s\n", g4, j2);
+			gj4 = gj4 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g4, j2, gj4);
+			
+		
+		}
+		else if(es == 3){
+			printf("vc escolheu dividir a furia da gousma %s\n", g1);
+			gj1 = gj1 / 2;
+			gj2 = gj2 + gj1;
+			printf("a gousma %s tem agora furia %d\n", g1, gj1);
+			printf("a gousma %s tem agora furia %d\n", g2, gj2);
+		}	
+		else{
+			printf("opcao invalida, voce vai atacar a gousma %s do jogador %s\n", g3, j2);
+			gj3 = gj3 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g3, j2, gj3);
+		}
+	}
+	else if(escolha == 2)
+	{
+		
+		printf("voce escolheu a gousma %s\n", g2);
+		printf ("a gousma %s tem fúria %d\n", g2, gj2);
+		printf("vc vai atacar a gousma %s do jogador %s ", g3, j2);
+		printf(" ou vc vai atacar a gousma %s do jogador %s\n", g4, j2);
+		printf("1 - %s\n 2 - %s\n 3 - se vc vor querer dividir a furia\n", g3, g4);
+		scanf("%d", &es);
+
+		if(es == 1){
+			printf("vc atacou a gousma %s do jogador %s\n", g3, j2);
+			gj3 = gj3 + gj2;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g3, j2, gj3);
+	
+		}
+		else if(es == 2){
+			printf("vc atacou a gousma %s do jogador %s\n", g4, j2);
+			gj4 = gj4 + gj2;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g4, j2, gj4);
+			
+		
+		}
+		else if(es == 3){
+			printf("vc escolheu dividir a furia da gousma %s\n", g1);
+			gj2 = gj2 / 2;
+			gj1 = gj1 + gj2;
+			printf("a gousma %s tem agora furia %d\n", g1, gj1);
+			printf("a gousma %s tem agora furia %d\n", g2, gj2);
+	
+		}	
+		else{
+			printf("opcao invalida, voce vai atacar a gousma %s do jogador %s\n", g3, j2);
+			gj3 = gj3 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g3, j2, gj3);
+		}
+
+	}	
+	else
+	{
+		printf("opcao invalida, voce vai usar a gousma %s\n", g1);
+		printf ("a gousma %s tem furia %d\n", g1, gj1);
+		printf("vc vai atacar a gousma %s do jogador %s ", g3, j2);
+		printf(" ou vc vai atacar a gousma %s do jogador %s\n", g4, j2);
+		printf("1 - %s\n 2 - %s\n 3 - se vc vor querer dividir a furia\n", g3, g4);
+		scanf("%d", &es);
+
+		if(es == 1){
+			printf("vc atacou a gousma %s do jogador %s\n", g3, j2);
+			gj3 = gj3 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g3, j2, gj3);
+	
+		}
+		else if(es == 2){
+			printf("vc atacou a gousma %s do jogador %s\n", g4, j2);
+			gj4 = gj4 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g4, j2, gj4);
+			
+		
+		}
+		else if(es == 3){
+			printf("vc escolheu dividir a furia da gousma %s\n", g1);
+			gj1 = gj1 / 2;
+			gj2 = gj2 + gj1;
+			printf("a gousma %s tem agora furia %d\n", g1, gj1);
+			printf("a gousma %s tem agora furia %d\n", g2, gj2);
+		}
+		else
+		{
+			printf("opcao invalida, voce vai atacar a gousma %s do jogador %s\n", g3, j2);
+			gj3 = gj3 + gj1;
+			printf("a gousma %s do jogador %s tem agora furia %d\n", g3, j2, gj3);
+		}
+	}
+}
