@@ -24,12 +24,9 @@ int main() {
 			while(getchar() != '\n'); // Limpa o buffer do teclado
 			Sleep(1500);
        		system("cls");
-        	continue;
+        	continue;	
 		}
-		//else{
-		//	break; // Entrada valida, sai do loop
-		//}
-		}
+		
 		//do{
 		if (opcao == 1)
 		{
@@ -50,26 +47,25 @@ int main() {
 		else if (opcao == 4)
 		{
 			printf("Obrigado por jogar! Ate a proxima!\n");
-			//exit(0);
-			//break;
+			exit(0);
+			break;
 		}
 		else
 		{
 			printf("opcao invalida, tente novamente\n");
 			Sleep(1000);
-			system("cls");
-			
+			system("cls");	
 		}
-	//}while(opcao != 4);
+		}
 		return 0;
 	}
 	
 	void jogo_das_perguntas();
 	void jogo_das_perguntas(){
 
-	printf("        +--------------------+\n");
-	printf("        |   PRIMEIRO JOGO    |\n");
-    printf("        +--------------------+\n");
+	printf("        +-----------------------------+\n");
+	printf("        |        PRIMEIRO JOGO        |\n");
+    printf("        +-----------------------------+\n");
 
 	printf("Neste jogo de perguntas e respostas, o jogador sera testado em uma variedade de topicos, incluindo cultura pop, ciencia, historia e muito mais. O objetivo do jogo e responder corretamente a maioria das perguntas para vencer. Prepare-se para desafiar seus conhecimentos e se divertir ao mesmo tempo!\n");
 
@@ -84,24 +80,27 @@ int main() {
      Sleep(500);
 	
     }
-	printf("aperte enter duas vezes para continuar\n");
+	printf("\naperte enter duas vezes para continuar\n");
 	getchar();
     getchar();
     system("cls");
 
-	int opcao_int,resposta;
+	int op,resposta;
 
-	
-
-	printf("        +--------------------+\n");
-	printf("        | PRIMEIRA PERGUNTA  |\n");
-    printf("        +--------------------+\n");
-	
+	printf("        +-----------------------------+\n");
+	printf("        |      PRIMEIRA PERGUNTA      |\n");
+    printf("        +-----------------------------+\n");
+	do{
 	 printf("qual a melhor bomba pra tomar ?\n");
 	 printf("1 - deca \n 2 - Durateston\n 3 - Deposteron\n 4 - Oxandrolona\n ");
-	 scanf("%d", &resposta);
 	
-	
+	 if(scanf("%d", &resposta ) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n');
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
 	
 	if (resposta == 2)
 	{
@@ -113,42 +112,59 @@ int main() {
 		printf("vc errou seu frango\n");
 		printf("a resposta certa e durareston\n");
 	}
-	
+}while(resposta < 1 || resposta > 4);
         
 
-	printf("        +--------------------+\n");
-	printf("        |  SEGUNDA PERGUNTA  |\n");
-    printf("        +--------------------+\n");
+	printf("        +-------------------------------+\n");
+	printf("        |         SEGUNDA PERGUNTA      |\n");
+    printf("        +-------------------------------+\n");
 	
+	do{
 	 printf("Em Game of Thrones, qual  o lema oficial da Casa Stark?\n");
 	 printf("1 - O Fogo Tudo Consomen\n ");
 	 printf("2 - O Inverno esta Chegando\n 3 - Ouvir-nos-ao Rugir\n 4 - Familia, Dever, Honra\n ");
-	 scanf("%d", &resposta);
+	 	
+		if(scanf("%d", &resposta ) != 1){
+			printf("Entrada invalida. Por favor, não faz isso de novo irei anular essa pergunta.\n");
+			printf("a resposta certa e O Inverno esta Chegando\n");
+			while(getchar() != '\n');
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
 	
-	
-	
+        	while(getchar() != '\n'); 
+        
+
 	if (resposta == 2)
 	{
 		printf("resposta certa\n");
 		printf("aiai ta com muito tempo livre\n");
 	}
-	 else
+	 else 
 	{
 		printf("vc errou kkkkkkk :)\n");
        printf("a resposta certa e O Inverno esta Chegando\n");	
 	}
+
+	}while (resposta < 1 || resposta > 4);
 	
 
+	do{
 	printf("        +--------------------+\n");
 	printf("        | TERCEIRA PERGUNTA  |\n");
     printf("        +--------------------+\n");
 	
 	 printf("Como o nome do protagonista do jogo pokemon fire red ?\n");
 	 printf("1 - ash \n 2 - green \n 3 - red \n 4 - brock\n ");
-	 scanf("%d", &resposta);
-	
-	
-	
+	 
+	if(scanf("%d", &resposta ) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n');
+			Sleep(1500);
+       		//system("cls");
+        	//continue;	
+		}
 	if (resposta == 3)
 	{
 		printf("resposta certa\n");
@@ -159,7 +175,8 @@ int main() {
 		printf("vc errou egua tu nao teve infancia\n");
 		printf("a resposta certa e red\n");
 	}
-	
+	}while (resposta < 1 || resposta > 4);
+
     printf("        +--------------------+\n");
 	printf("        |  QUARTA PERGUNTA   |\n");
     printf("        +--------------------+\n");
@@ -205,9 +222,9 @@ int main() {
 	
 	 printf("vc quer jogar denovo ir pro proximo jogo sair ou voltar pro menu?\n");
 	 printf("1 - sim\n 2 - proximo jogo\n 3 - nao\n 4 - menu\n");
-	 scanf("%d", &opcao_int);
+	 scanf("%d", &op);
 	
-	switch(opcao_int){
+	switch(op){
 	
 	case 1:
 	jogo_das_perguntas();	
@@ -218,12 +235,12 @@ int main() {
 	break;
 
 	case 3:
-	opcao_int == 3;
+	op == 3;
 		printf("Obrigado por jogar! Ate a proxima!\n");
 		exit(0);
 		break;
 	case 4:
-	opcao_int == 4;
+	op == 4;
 		system("cls");
 		main();
 		break;
