@@ -16,9 +16,13 @@ int main() {
 		printf("        +-----------------------------------+\n");
 		while(1){
 		printf("1 - Primeiro Jogo\n");
+		printf("jogo das perguntas\n");
 		printf("2 - Segundo Jogo\n");
+		printf("jogo da cobra la ele\n");
 		printf("3 - Terceiro Jogo\n");
+		printf("Gousmas War\n");
 		printf("4 - Sair\n");
+		printf("Digite o numero do jogo que deseja jogar:\n");
 		if(scanf("%d", &opcao) != 1){
 			printf("Entrada invalida. Por favor, digite um numero.\n");
 			while(getchar() != '\n'); // Limpa o buffer do teclado
@@ -27,7 +31,7 @@ int main() {
         	continue;	
 		}
 		
-		//do{
+		
 		if (opcao == 1)
 		{
 		  jogo_das_perguntas();
@@ -151,9 +155,9 @@ int main() {
 	
 
 	do{
-	printf("        +--------------------+\n");
-	printf("        | TERCEIRA PERGUNTA  |\n");
-    printf("        +--------------------+\n");
+	printf("        +------------------------------+\n");
+	printf("        |       TERCEIRA PERGUNTA      |\n");
+    printf("        +------------------------------+\n");
 	
 	 printf("Como o nome do protagonista do jogo pokemon fire red ?\n");
 	 printf("1 - ash \n 2 - green \n 3 - red \n 4 - brock\n ");
@@ -181,13 +185,12 @@ int main() {
 	}
 	
 do{
-    printf("        +--------------------+\n");
-	printf("        |  QUARTA PERGUNTA   |\n");
-    printf("        +--------------------+\n");
+    printf("        +------------------------------+\n");
+	printf("        |        QUARTA PERGUNTA       |\n");
+    printf("        +------------------------------+\n");
 	
 	 printf(" Qual e a principal funcao da hemoglobina, proteina encontrada em grande quantidade nos globulos vermelhos (hemacias)?\n");
 	 printf("1 - Transportar oxigenio \n 2 - Produzir energia \n 3 - Defesa imunologica \n 4 - Coagulacao do sangue\n ");
-	 scanf("%d", &resposta);
 	
 	if(scanf("%d", &resposta ) != 1){
 			printf("Entrada invalida. \n");
@@ -211,9 +214,9 @@ do{
 	}
 
 do{
-    printf("        +--------------------+\n");
-	printf("        |  QUINTA PERGUNTA   |\n");
-    printf("        +--------------------+\n");
+    printf("        +------------------------------+\n");
+	printf("        |        QUINTA PERGUNTA       |\n");
+    printf("        +------------------------------+\n");
 	
 	 printf(" qual e a principal funcao do coracao?\n");
 	 printf("1 - sofrer \n 2 - bate \n 3 - bombear sangue pro corpo \n 4 - ser iludido\n ");
@@ -240,7 +243,7 @@ do{
 	}
 	do{
 	 printf("vc quer jogar denovo ir pro proximo jogo sair ou voltar pro menu?\n");
-	 printf("1 - sim\n 2 - proximo jogo\n 3 - nao\n 4 - menu\n");
+	 printf("1 - sim\n 2 - proximo jogo\n 3 - sair\n 4 - menu\n");
 	 
 	if(scanf("%d", &op) != 1){
 			printf("Entrada invalida. Por favor, digite um numero.\n");
@@ -269,7 +272,7 @@ do{
 	case 4:
 	op == 4;
 		system("cls");
-		main();
+		return;
 		break;
 	default:
 		printf("Opcao invalida.\n voce vai ser direcionado para o proximo jogo.\n");
@@ -280,12 +283,12 @@ do{
 	void jogo_da_cobra_la_ele(){
 
 		char jogador1[50],jogador2[50];
-		int escolha, botao, cobra, op;
+		int escolha, botao, cobra, op,jn1,jn2;
 		int vivo = 1;
 
-	printf("        +--------------------+\n");
-	printf("        |   SEGUNDO JOGO     |\n");
-    printf("        +--------------------+\n");
+	printf("        +-----------------------------+\n");
+	printf("        |        SEGUNDO JOGO         |\n");
+    printf("        +-----------------------------+\n");
 
 	printf("A historia do jogo se passa dentro de uma tumba egipcia onde dois\nexploradores ficaram presos. No centro da sala, ha cinco caixas: uma delas\n");
 	printf("contem o botao para abrir a porta, enquanto uma outra esconde uma cobra\nmortal. A cada rodada (final do jogo), o local do botao e da cobra muda de\ncaixa de forma aleatoria, aumentando o desafio e a imprevisibilidade do jogo.\n");
@@ -305,13 +308,98 @@ do{
     getchar();
     system("cls");
 
-	
+	do{
+		printf("jogadores disponiveis:\n 1 - plutos\n 2 - Ednaldo Pereira\n 3 - Chico Moedas\n 4 - Xandeco\n 5 - Taxad\n 6 - Saci Perere\n 7 - Sereio\n");
 		printf("primeiro jogador escolha o nome do seu personagen:\n  ");
-		scanf("%s", jogador1);
+		if(scanf("%d", &jn1) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); // Limpa o buffer do teclado
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
+	}while (jn1 < 1 || jn1 > 7);
+		switch(jn1){
+			case 1:
+				strcpy(jogador1, "plutos");
+				break;
+			case 2:
+				strcpy(jogador1, "Ednaldo Pereira");
+				break;
+			case 3:
+				strcpy(jogador1, "Chico Moedas");
+				break;
+			case 4:
+				strcpy(jogador1, "Xandeco");
+				break;
+			case 5:
+				strcpy(jogador1, "Taxad");
+				break;
+			case 6:
+				strcpy(jogador1, "Saci Perere");
+				break;
+			case 7:
+				strcpy(jogador1, "Sereio");
+				break;
+			default:
+				printf("Opcao invalida. Por favor, escolha um numero entre 1 e 7.\n");
+				return;	
+		}
+
 		printf("jogador 1 seu nome e: %s\n", jogador1  );
+
+		do{
+			printf("jogadores disponiveis:\n 1 - plutos\n 2 - Ednaldo Pereira\n 3 - Chico Moedas\n 4 - Xandeco\n 5 - Taxad\n 6 - Saci Perere\n 7 - Sereio\n");
 		printf("segundo jogador escolha o nome do seu personagen:\n  ");
-		scanf("%s", jogador2);
+		
+if(scanf("%d", &jn2) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
+	}while (jn2 < 1 || jn2 > 7);
+		switch(jn2){
+			case 1:
+				strcpy(jogador2, "plutos");
+				break;
+			case 2:
+				strcpy(jogador2, "Ednaldo Pereira");
+				break;
+			case 3:
+				strcpy(jogador2	, "Chico Moedas");
+				break;
+			case 4:
+				strcpy(jogador2, "Xandeco");
+				break;
+			case 5:
+				strcpy(jogador2, "Taxad");
+				break;
+			case 6:
+				strcpy(jogador2, "Saci Perere");
+				break;
+			case 7:
+				strcpy(jogador2, "Sereio");
+				break;
+			default:
+				printf("Opcao invalida. Por favor, escolha um numero entre 1 e 7.\n");
+				return;	
+		}
+
+
 		printf("jogador 2 seu nome e: %s\n", jogador2 );
+
+		if(rand() % 2 == 1){
+		char nt[50];
+		strcpy(nt, jogador1);
+		strcpy(jogador1, jogador2);
+		strcpy(jogador2, nt);
+			printf("o jogador %s vai comeca \n", jogador1);
+		}
+		 else{
+		 	printf("o jogador %s vai comeca \n", jogador1);
+		 }
 
 		srand(time(NULL));
 		botao = (rand() % 5) + 1;
@@ -324,11 +412,20 @@ do{
 
 		printf("o jogo vai comeca\n");
 		printf("pode comeca %s\n", jogador1);
+		
 		while(vivo){
+			do{
 		printf("escolha uma das caixs numeradas abaixo\n");
-		printf("1 - [] 2 - [] 3 - [] 4 - [] 5 - []\n");
-		scanf("%d", &escolha);
-	
+		printf("1 - [1] 2 - [2] 3 - [3] 4 - [4] 5 - [5]\n");
+			if(scanf("%d", &escolha) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); // Limpa o buffer do teclado
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
+		}while (escolha < 1 || escolha > 5);
+
 		if(escolha==botao){
 			printf("vc achou o botao PARABENS!%s\n",jogador1);
 			vivo = 0;
@@ -343,10 +440,18 @@ do{
 		printf("\nvc nao achou o botao %s\n", jogador1);
 		
 		printf("e a sua vez %s\n", jogador2);
+		do{
 		printf("escolha uma das caixs numeradas abaixo\n");
-		printf("1 - [] 2 - [] 3 - [] 4 - [] 5 - []\n");
-		scanf("%d", &escolha);
-
+		printf("1 - [1] 2 - [2] 3 - [3] 4 - [4] 5 - [5]\n");
+		if(scanf("%d", &escolha) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
+		}while (escolha < 1 || escolha > 5);
+		
 		if(escolha==botao){
 
 		printf("vc achou o botao PARABENS!%s\n",jogador2);
@@ -356,10 +461,6 @@ do{
 		printf("vc achou uma cobra PARABENS! vc tmb morreu %s\n ", jogador2);
 		printf("jogador 1 ganhou o jogo %s\n", jogador1);
 		vivo = 0;
-
-		printf("vc quer jogar denovo ir pro proximo jogo ir pro jogo anterior sair ou voltar pro menu?\n");
-		printf("1 - sim\n 2 - proximo jogo\n 3 - jogo anterior\n 4 - nao\n 5 - menu\n");
-		scanf("%d", &op);
 		}
 		else{
 		printf("vc nao achou o botao %s\n", jogador2);
@@ -369,7 +470,7 @@ do{
 	}
 
 	printf("vc quer jogar denovo ir pro proximo jogo ir pro jogo anterior sair ou voltar pro menu?\n");
-	printf("1 - sim\n 2 - proximo jogo\n 3 - jogo anterior\n 4 - nao\n 5 - menu\n");
+	printf("1 - sim\n 2 - proximo jogo\n 3 - jogo anterior\n 4 - sair\n 5 - menu\n");
 	scanf("%d", &op);
 	
 	switch(op){
@@ -387,14 +488,14 @@ do{
 	break;
 
 	case 4:
-	op == 3;
+	op == 4;
 		printf("Obrigado por jogar! Ate a proxima!\n");
 		exit(0);
 		break;
 	case 5:
-	op == 4;
+	op == 5;
 		system("cls");
-		main();
+		return;
 		break;
 	default:
 		printf("Opcao invalida.\n voce vai ser direcionado para o proximo jogo.\n");
@@ -403,39 +504,77 @@ do{
 	}	
 void Gousmas_War();
 void Gousmas_War(){
-	printf("        +--------------------+\n");
-	printf("        |   TERCEIRO JOGO    |\n");
-	printf("        +--------------------+\n");
+	printf("        +----------------------------+\n");
+	printf("        |       TERCEIRO JOGO        |\n");
+	printf("        +----------------------------+\n");
 
-	printf("Neste jogo de estrategia, dois jogadores controlam criaturas chamadas\nGousmas. Cada Gousma tem um valor inteiro chamado furia.\n");
+	printf("OBJETIVO DO JOGO: Desintegrar as duas Gousmas do adversario.\n\n");
+	printf("1. Cada Gousma começa com 1 de furia.\n");
+	printf("2. ATAQUE: Soma a furia da sua Gousma a do oponente.\n");
+	printf("3. EXPLOSAO: Se uma Gousma atingir 5 ou mais de furia, ela morre.\n");
+	printf("4. DIVISAO: Voce pode redistribuir a furia entre suas duas Gousmas.\n");
 	getchar();
 	getchar();
-	system("cls");
 	printf("Carregando");
 	 for(int i = 0; i < 3; i++) {
-	 printf(".");
-	 fflush(stdout);
-	 Sleep(500);
+     printf(".");
+     fflush(stdout);
+     Sleep(500);
 	
-	}
+    }
+	printf("\naperte enter duas vezes para continuar\n");
+	getchar();
+    getchar();
+    system("cls");
+	printf(" O JOGO VAI COMECAR\n");
+int p;
 int gousmas [2][2] = {{1, 1} , {1 , 1}};
 int decisao, mudanca, alvo, furia;
 int player = 0;
 while(true){
 	int outroplayer = 1 - player;
+	do{
 	printf("\n turno do player %d \n", player + 1);
 	printf("Suas gousmas [gousmas 1: %d] [gousmas 2: %d] \n ", gousmas[player][0], gousmas[player][1]);
 	printf("Gousmas adversaria [gousmas 1: %d] [gousmas 2: %d] \n", gousmas[outroplayer][0], gousmas[outroplayer][1]);
 	printf("1 - Ataque | 2 - Divisao:  ");
-	scanf("%d", &decisao);
+	
+	if(scanf("%d", &decisao) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+	}
+	}while (decisao < 1 || decisao > 2);	
 	if(decisao == 1){
-		printf("Qual gousmas aliadas ira atacar (A primeira ou a segunda)? ");
-		scanf("%d", &decisao);
-		decisao--;
+		do{
+		printf("Qual gousmas aliadas ira atacar (A primeira ou a segunda)?\n ");
+		if(scanf("%d", &decisao) != 1){
+			//decisao--;
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+			}
+		}while (decisao < 1 || decisao > 2);
+
+			decisao--;
 
 		if(gousmas[player][decisao] > 0){
-			printf("Qual das Gousmas adversarias ira atacar (Primeira ou Segunda)?");
-			scanf("%d", &alvo);
+			do{
+			printf("Qual das Gousmas adversarias ira atacar (Primeira ou Segunda)?\n");
+			if(scanf("%d", &alvo) != 1){
+				//alvo--;
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+			}
+		}while (alvo < 1 || alvo > 2);
+			
 			alvo--;
 
 			if(gousmas[outroplayer][alvo] > 0){
@@ -451,18 +590,34 @@ while(true){
 	}	
 							
 	else if (decisao == 2){
-		printf("Qual gousmas deseja dividir (A Primeira ou a Segunda)?");
-		scanf("%d", &decisao);
-		decisao--;
-		mudanca = 1 - decisao;
+		do{
+		printf("Qual gousmas deseja dividir (A Primeira ou a Segunda)?\n");
+			if(scanf("%d", &decisao) != 1){
+			//decisao--;
+			//mudanca = 1 - decisao;
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+			}
+		}while (decisao < 1 || decisao > 2);
+			decisao--;
+			mudanca = 1 - decisao;
 
 		if(gousmas[player][decisao] > 1 && gousmas[player][decisao] >= 0){
-			printf("Qual a quantidade de furia que sera transferida (De 1 a %d)?", gousmas[player][decisao] - 1);
-			scanf("%d", &furia);
+			printf("Qual a quantidade de furia que sera transferida (De 1 a %d)?\n", gousmas[player][decisao] - 1);
+			if(scanf("%d", &furia) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); 
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+			}
 			gousmas[player][decisao] -= furia;
 			gousmas[player][mudanca] += furia;
 			printf("Furia foi dividida\n");
-
+			//printf("%d", furia);
 		}
 
 			else{
@@ -481,9 +636,44 @@ while(true){
 						
 	}
 						
-	printf("decisao!\n1: Jogar de novo\n0: Voltar para o Menu\n");
-        scanf("%d", &decisao);
-        system("cls");
-		 while (decisao == 1);
+do{
+	 printf("vc quer jogar denovo ir pro proximo jogo sair ou voltar pro menu?\n");
+	 printf("1 - sim\n 2 - jogo anterior\n 3 - primeiro jogo 4 - nao\n 5 - menu\n");
+	 
+	if(scanf("%d", &p) != 1){
+			printf("Entrada invalida. Por favor, digite um numero.\n");
+			while(getchar() != '\n'); // Limpa o buffer do teclado
+			Sleep(1500);
+       		system("cls");
+        	continue;	
+		}
+	}while (p < 1 || p > 4);
 	
+	switch(p){
+	
+	case 1:
+	Gousmas_War();		
+	break;
+	
+	case 2:
+		jogo_da_cobra_la_ele();
+	break;
+
+	case 3:
+	jogo_das_perguntas();
+	break;	
+	case 4:
+	p == 4;
+	printf("Obrigado por jogar! Ate a proxima!\n");
+		exit(0);
+		break;
+	case 5:
+	p == 5;
+		system("cls");
+		return;
+		break;
+	default:
+		printf("Opcao invalida.\n voce vai ser direcionado para o menu.\n");
+		return;
+	}
 }
